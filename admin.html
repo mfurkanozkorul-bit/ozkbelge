@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduSatış Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container section">
+      <div class="section-head">
+        <div>
+          <p class="pill">Admin Panel</p>
+          <h1 class="admin-title">Platform Yönetimi</h1>
+          <p class="admin-subtitle">Site içeriği ve eğitim kartlarını bu panelden yönetebilirsiniz.</p>
+        </div>
+        <a href="index.html" class="btn btn-outline">Siteye Dön</a>
+      </div>
+
+      <section class="admin-grid">
+        <article class="admin-card">
+          <h2>Site Ayarları</h2>
+          <form id="siteForm" class="admin-form">
+            <label>Marka Adı <input name="brand" required /></label>
+            <label>Kayıt Etiketi <input name="registrationLabel" required /></label>
+            <label>Hero Başlık <input name="heroTitle" required /></label>
+            <label>Hero Açıklama <textarea name="heroDescription" rows="3" required></textarea></label>
+            <label>WhatsApp Numarası (905xx...) <input name="whatsappNumber" required /></label>
+            <label>Footer Metni <input name="footer" required /></label>
+            <button class="btn" type="submit">Site Ayarlarını Kaydet</button>
+          </form>
+        </article>
+
+        <article class="admin-card">
+          <h2>Neden Biz Bölümü</h2>
+          <form id="featureForm" class="admin-form">
+            <label>Başlık <input name="title" required /></label>
+            <label>Açıklama <textarea name="description" rows="3" required></textarea></label>
+            <label>Maddeler (her satır bir madde)
+              <textarea name="list" rows="6" required></textarea>
+            </label>
+            <button class="btn" type="submit">Neden Biz Bilgilerini Kaydet</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="admin-card admin-card-wide">
+        <h2>Eğitim Kartı Ekle / Güncelle</h2>
+        <form id="courseForm" class="admin-form admin-form-3col">
+          <input type="hidden" name="id" />
+          <label>Rozet <input name="badge" required /></label>
+          <label>Başlık <input name="title" required /></label>
+          <label>Kategori
+            <select name="category" required>
+              <option value="yazilim">Yazılım</option>
+              <option value="tasarim">Tasarım</option>
+              <option value="pazarlama">Pazarlama</option>
+            </select>
+          </label>
+          <label class="full">Açıklama <textarea name="description" rows="3" required></textarea></label>
+          <label>Süre <input name="duration" required /></label>
+          <label>Eğitim Türü <input name="mode" required /></label>
+          <label>Sertifika / Ek Not <input name="certificate" required /></label>
+          <label class="full">Kart Görsel URL <input name="image" required /></label>
+          <div class="full actions-row">
+            <button type="submit" class="btn">Eğitimi Kaydet</button>
+            <button type="button" id="resetCourse" class="btn btn-outline">Formu Temizle</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-card admin-card-wide">
+        <h2>Mevcut Eğitimler</h2>
+        <div id="courseList" class="admin-course-list"></div>
+      </section>
+
+      <p id="adminNote" class="form-note"></p>
+    </main>
+
+    <script src="app.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
