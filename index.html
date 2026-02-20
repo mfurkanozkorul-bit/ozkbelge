@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduSatış | Eğitim Satış Platformu</title>
+    <meta
+      name="description"
+      content="Canlı, online ve kurumsal eğitimler için gelişmiş satış platformu. Başvurular form ve WhatsApp üzerinden yapılır."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero" id="top">
+      <nav class="nav container">
+        <div class="logo" id="brandName">EduSatış</div>
+        <div class="nav-links">
+          <a href="#programlar">Programlar</a>
+          <a href="#neden-biz">Neden Biz?</a>
+          <a href="#basvuru">Başvuru</a>
+          <a class="btn btn-sm" href="admin.html">Admin Panel</a>
+        </div>
+      </nav>
+
+      <div class="hero-content container">
+        <p class="pill" id="registrationLabel"></p>
+        <h1 id="heroTitle"></h1>
+        <p id="heroDescription"></p>
+        <div class="hero-actions">
+          <a href="#programlar" class="btn">Eğitimleri İncele</a>
+          <a href="#basvuru" class="btn btn-outline">Başvuru Formu</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="istatistik" class="stats container"></section>
+
+      <section id="programlar" class="container section">
+        <div class="section-head">
+          <h2>Öne Çıkan Eğitimler</h2>
+          <div class="filters" role="group" aria-label="Eğitim filtreleri">
+            <button class="chip active" data-filter="all">Tümü</button>
+            <button class="chip" data-filter="yazilim">Yazılım</button>
+            <button class="chip" data-filter="tasarim">Tasarım</button>
+            <button class="chip" data-filter="pazarlama">Pazarlama</button>
+          </div>
+        </div>
+
+        <div class="course-grid" id="courseGrid"></div>
+      </section>
+
+      <section id="neden-biz" class="section section-muted">
+        <div class="container features">
+          <div>
+            <h2 id="featuresTitle"></h2>
+            <p id="featuresDescription"></p>
+          </div>
+          <ul id="featuresList"></ul>
+        </div>
+      </section>
+
+      <section id="basvuru" class="container section">
+        <div class="section-head">
+          <h2>Ön Başvuru Formu</h2>
+          <p>Kayıt ekibi 24 saat içinde sizinle iletişime geçer.</p>
+        </div>
+        <form class="application-form" id="applicationForm">
+          <label>
+            Ad Soyad
+            <input type="text" name="fullname" required placeholder="Adınızı ve soyadınızı girin" />
+          </label>
+          <label>
+            E-posta
+            <input type="email" name="email" required placeholder="ornek@mail.com" />
+          </label>
+          <label>
+            Telefon
+            <input type="tel" name="phone" required placeholder="05XX XXX XX XX" />
+          </label>
+          <label>
+            İlgilendiğiniz Eğitim
+            <select name="course" id="courseSelect" required></select>
+          </label>
+          <label>
+            Notunuz
+            <textarea name="message" rows="4" placeholder="Hedefiniz veya sorularınız"></textarea>
+          </label>
+          <button type="submit" class="btn">Başvuruyu Gönder</button>
+          <p class="form-note" id="formNote" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p id="footerText"></p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
